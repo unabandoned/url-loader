@@ -1,19 +1,23 @@
-<div align="center">
-  <a href="https://github.com/webpack/webpack">
-    <img width="200" height="200" src="https://webpack.js.org/assets/icon-square-big.svg">
-  </a>
-</div>
-
-[![npm][npm]][npm-url]
-[![node][node]][node-url]
-[![deps][deps]][deps-url]
-[![tests][tests]][tests-url]
-[![chat][chat]][chat-url]
-[![size][size]][size-url]
-
 # url-loader
 
-**DEPREACTED for v5**: please consider migrating to [`asset modules`](https://webpack.js.org/guides/asset-modules/).
+> **This is the `unabandoned` fork.** Upstream `url-loader` has not released since 4.1.1 (October 2020).
+> This fork is published as
+> [`@unabandoned/url-loader`](https://www.npmjs.com/package/@unabandoned/url-loader) with its dependencies
+> kept current. To switch without touching your webpack config, alias it:
+>
+> ```bash
+> npm install url-loader@npm:@unabandoned/url-loader
+> ```
+>
+> What changed since 4.1.1:
+>
+> - It needs webpack 5 and Node 22.12 or later.
+> - A few detected MIME types follow the current registry: `text/javascript` for `.js` and
+>   `.mjs`, `audio/wav` for `.wav`, `audio/aac` for `.aac`.
+>
+> Report problems with the fork [here](https://github.com/unabandoned/url-loader/issues), not upstream.
+
+For new webpack 5 projects, prefer [`asset modules`](https://webpack.js.org/guides/asset-modules/).
 
 A loader for webpack which transforms files into base64 URIs.
 
@@ -22,7 +26,7 @@ A loader for webpack which transforms files into base64 URIs.
 To begin, you'll need to install `url-loader`:
 
 ```console
-$ npm install url-loader --save-dev
+$ npm install url-loader@npm:@unabandoned/url-loader --save-dev
 ```
 
 `url-loader` works like
@@ -412,31 +416,6 @@ module.exports = {
 };
 ```
 
-## Contributing
-
-Please take a moment to read our contributing guidelines if you haven't yet done so.
-
-[CONTRIBUTING](./.github/CONTRIBUTING.md)
-
 ## License
 
 [MIT](./LICENSE)
-
-[npm]: https://img.shields.io/npm/v/url-loader.svg
-[npm-url]: https://npmjs.com/package/url-loader
-[node]: https://img.shields.io/node/v/url-loader.svg
-[node-url]: https://nodejs.org
-[deps]: https://david-dm.org/webpack-contrib/url-loader.svg
-[deps-url]: https://david-dm.org/webpack-contrib/url-loader
-[tests]: https://github.com/webpack-contrib/url-loader/workflows/url-loader/badge.svg
-[tests-url]: https://github.com/webpack-contrib/url-loader/actions
-[cover]: https://codecov.io/gh/webpack-contrib/url-loader/branch/master/graph/badge.svg
-[cover-url]: https://codecov.io/gh/webpack-contrib/url-loader
-[chat]: https://img.shields.io/badge/gitter-webpack%2Fwebpack-brightgreen.svg
-[chat-url]: https://gitter.im/webpack/webpack
-[size]: https://packagephobia.now.sh/badge?p=url-loader
-[size-url]: https://packagephobia.now.sh/result?p=url-loader
-
-```
-
-```
