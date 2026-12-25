@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [5.0.0](https://github.com/unabandoned/url-loader/compare/url-loader-v4.1.1...url-loader-v5.0.0) (2026-12-25)
+
+
+### ⚠ BREAKING CHANGES
+
+* onboard as @unabandoned/url-loader on webpack 5 ([#1](https://github.com/unabandoned/url-loader/issues/1))
+
+### Features
+
+* onboard as @unabandoned/url-loader on webpack 5 ([#1](https://github.com/unabandoned/url-loader/issues/1)) ([397453e](https://github.com/unabandoned/url-loader/commit/397453e1c5f2af5776fbf3c183a0f6e9e315d12f))
+
 ### [4.1.1](https://github.com/webpack-contrib/url-loader/compare/v4.1.0...v4.1.1) (2020-10-09)
 
 ### Chore
