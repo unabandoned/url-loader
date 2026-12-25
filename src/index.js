@@ -1,11 +1,13 @@
-import path from 'path';
+'use strict';
 
-import { getOptions } from 'loader-utils';
-import { validate } from 'schema-utils';
-import mime from 'mime-types';
+const path = require('path');
 
-import normalizeFallback from './utils/normalizeFallback';
-import schema from './options.json';
+const { validate } = require('schema-utils');
+const mime = require('mime-types');
+
+const { getOptions } = require('./getOptions');
+const normalizeFallback = require('./utils/normalizeFallback');
+const schema = require('./options.json');
 
 function shouldTransform(limit, size) {
   if (typeof limit === 'boolean') {
@@ -69,14 +71,13 @@ function getEncodedData(generator, mimetype, encoding, content, resourcePath) {
   }
 
   return `data:${mimetype}${encoding ? `;${encoding}` : ''},${content.toString(
-    // eslint-disable-next-line no-undefined
-    encoding || undefined
+    encoding || undefined,
   )}`;
 }
 
-export default function loader(content) {
+function loader(content) {
   // Loader Options
-  const options = getOptions(this) || {};
+  const options = getOptions(this);
 
   validate(schema, options, {
     name: 'URL Loader',
@@ -90,7 +91,6 @@ export default function loader(content) {
     const encoding = getEncoding(options.encoding);
 
     if (typeof content === 'string') {
-      // eslint-disable-next-line no-param-reassign
       content = Buffer.from(content);
     }
 
@@ -99,7 +99,7 @@ export default function loader(content) {
       mimetype,
       encoding,
       content,
-      resourcePath
+      resourcePath,
     );
 
     const esModule =
@@ -111,13 +111,10 @@ export default function loader(content) {
   }
 
   // Normalize the fallback.
-  const {
-    loader: fallbackLoader,
-    options: fallbackOptions,
-  } = normalizeFallback(options.fallback, options);
+  const { loader: fallbackLoader, options: fallbackOptions } =
+    normalizeFallback(options.fallback, options);
 
   // Require the fallback.
-  // eslint-disable-next-line global-require, import/no-dynamic-require
   const fallback = require(fallbackLoader);
 
   // Call the fallback, passing a copy of the loader context. The copy has the query replaced. This way, the fallback
@@ -129,5 +126,6 @@ export default function loader(content) {
   return fallback.call(fallbackLoaderContext, content);
 }
 
+module.exports = loader;
 // Loader Mode
-export const raw = true;
+module.exports.raw = true;

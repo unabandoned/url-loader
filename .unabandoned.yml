@@ -1,0 +1,25 @@
+schema: 1
+
+package: "@unabandoned/url-loader"
+
+upstream:
+  repo: webpack-contrib/url-loader
+  reason: "no release since 4.1.1 in October 2020"
+
+summary: >-
+  A webpack loader that inlines small files as data URIs and hands larger ones to a
+  fallback loader such as file-loader.
+
+why-forked: >-
+  Docusaurus 3 still loads images, fonts and media through url-loader, and upstream holds
+  it on loader-utils 2, schema-utils 3 and mime-types 2. The fork drops the first, moves
+  the others to their current majors, and drops the Babel build.
+
+used-by:
+  - consumer: TheTechNetwork/obico-server
+    purpose: >-
+      the documentation website, through @docusaurus/utils
+
+status: active
+
+tags: [webpack, loader, docusaurus]

@@ -1,6 +1,8 @@
-import loaderUtils from 'loader-utils';
+'use strict';
 
-export default function normalizeFallback(fallback, originalOptions) {
+const { parseQuery } = require('../getOptions');
+
+function normalizeFallback(fallback, originalOptions) {
   let loader = 'file-loader';
   let options = {};
 
@@ -10,8 +12,8 @@ export default function normalizeFallback(fallback, originalOptions) {
     const index = fallback.indexOf('?');
 
     if (index >= 0) {
-      loader = fallback.substr(0, index);
-      options = loaderUtils.parseQuery(fallback.substr(index));
+      loader = fallback.slice(0, index);
+      options = parseQuery(fallback.slice(index));
     }
   }
 
@@ -25,3 +27,5 @@ export default function normalizeFallback(fallback, originalOptions) {
 
   return { loader, options };
 }
+
+module.exports = normalizeFallback;
