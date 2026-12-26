@@ -68,7 +68,7 @@ And run `webpack` via your preferred method.
 |             Name              |            Type             |                            Default                            | Description                                                                         |
 | :---------------------------: | :-------------------------: | :-----------------------------------------------------------: | :---------------------------------------------------------------------------------- |
 |     **[`limit`](#limit)**     | `{Boolean\|Number\|String}` |                            `true`                             | Specifying the maximum size of a file in bytes.                                     |
-|  **[`mimetype`](#mimetype)**  |     `{Boolean\|String}`     | based from [mime-types](https://github.com/jshttp/mime-types) | Sets the MIME type for the file to be transformed.                                  |
+|  **[`mimetype`](#mimetype)**  |     `{Boolean\|String}`     | based from [mime-types](https://github.com/unabandoned/mime-types) | Sets the MIME type for the file to be transformed.                                  |
 |  **[`encoding`](#encoding)**  |     `{Boolean\|String}`     |                           `base64`                            | Specify the encoding which the file will be inlined with.                           |
 | **[`generator`](#generator)** |        `{Function}`         |           `() => type/subtype;encoding,base64_data`           | You can create you own custom implementation for encoding data.                     |
 |  **[`fallback`](#fallback)**  |         `{String}`          |                         `file-loader`                         | Specifies an alternative loader to use when a target file's size exceeds the limit. |
@@ -139,14 +139,14 @@ module.exports = {
 ### `mimetype`
 
 Type: `Boolean|String`
-Default: based from [mime-types](https://github.com/jshttp/mime-types)
+Default: based from [mime-types](https://github.com/unabandoned/mime-types)
 
 Specify the `mimetype` which the file will be inlined with.
-If unspecified the `mimetype` value will be used from [mime-types](https://github.com/jshttp/mime-types).
+If unspecified the `mimetype` value will be used from [mime-types](https://github.com/unabandoned/mime-types).
 
 #### `Boolean`
 
-The `true` value allows to generation the `mimetype` part from [mime-types](https://github.com/jshttp/mime-types).
+The `true` value allows to generation the `mimetype` part from [mime-types](https://github.com/unabandoned/mime-types).
 The `false` value removes the `mediatype` part from a Data URL (if omitted, defaults to `text/plain;charset=US-ASCII`).
 
 **webpack.config.js**

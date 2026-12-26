@@ -3,7 +3,7 @@
 const path = require('path');
 
 const { validate } = require('schema-utils');
-const mime = require('mime-types');
+const mime = require('@unabandoned/mime-types');
 
 const { getOptions } = require('./getOptions');
 const normalizeFallback = require('./utils/normalizeFallback');
