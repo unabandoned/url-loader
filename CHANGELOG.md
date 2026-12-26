@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [5.0.1](https://github.com/unabandoned/url-loader/compare/url-loader-v5.0.0...url-loader-v5.0.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* use our maintained fork of mime-types ([#6](https://github.com/unabandoned/url-loader/issues/6)) ([9c8dc03](https://github.com/unabandoned/url-loader/commit/9c8dc03234da1c83366482cabb0cbed84bd9a61f))
+
 ## [5.0.0](https://github.com/unabandoned/url-loader/compare/url-loader-v4.1.1...url-loader-v5.0.0) (2026-12-25)
 
 
