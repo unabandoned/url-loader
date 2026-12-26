@@ -25,8 +25,8 @@
     "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
+    "@unabandoned/mime-types": "^4.0.0",
     "json5": "^2.2.3",
-    "mime-types": "^3.0.2",
     "schema-utils": "^4.8.7"
   },
   "peerDependencies": {
