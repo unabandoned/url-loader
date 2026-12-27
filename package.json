@@ -1,6 +1,6 @@
 {
   "name": "@unabandoned/url-loader",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "description": "A webpack loader that inlines small files as data URIs",
   "homepage": "https://github.com/unabandoned/url-loader#readme",
   "repository": {
